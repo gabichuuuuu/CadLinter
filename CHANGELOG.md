@@ -6,6 +6,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- `CadLinter.sln` no compilaba nunca el proyecto `CadLinter.AddIn`: faltaban
+  las líneas `.Build.0` en `ProjectConfigurationPlatforms` para su GUID
+  (Debug y Release). Sin ellas, `dotnet build CadLinter.sln` lo omitía en
+  silencio, lo que hacía fallar el empaquetado en CI (`build-release.ps1`
+  no encontraba `src\CadLinter.AddIn\bin\Release\net48`).
 - **`CadLinter.AddIn` nunca había compilado hasta ahora** (la carpeta
   `lib/SolidEdge/` estaba vacía), lo que ocultaba que `AddIn.cs` implementaba
   nombres de método/tipo inexistentes en la API real de Solid Edge:
