@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>CadLinter.Core</RootNamespace>
+    <AssemblyName>CadLinter.Core</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Microsoft.Extensions.* 8.x — compatibles con net48 (via netstandard2.0).
+      Si se obtiene error de restauración, degradar a 7.0.x (también compatible).
+
+      DI y abstracciones:
+    -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection"
+                      Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions"
+                      Version="8.0.2" />
+
+    <!--
+      Configuración y binding desde JSON:
+    -->
+    <PackageReference Include="Microsoft.Extensions.Configuration"
+                      Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder"
+                      Version="8.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Options"
+                      Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions"
+                      Version="8.0.0" />
+
+    <!--
+      Logging: solo abstracciones. El proveedor concreto (Console, Serilog, etc.)
+      lo elige el host (add-in o consola), no este proyecto.
+    -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions"
+                      Version="8.0.2" />
+  </ItemGroup>
+
+</Project>

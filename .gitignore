@@ -1,0 +1,23 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.vs/
+.vscode/
+
+# Build output
+out/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+*.DotSettings.user
+
+# Configuración interna de agentes de IA (no forma parte del proyecto público)
+CLAUDE.md
+AGENTS.md
+.agents/
+skills-lock.json

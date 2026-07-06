@@ -1,0 +1,36 @@
+<Project>
+  <!--
+    =============================================================================
+    Directory.Build.props
+    =============================================================================
+    Propiedades comunes para todos los proyectos de la solución CadLinter.
+    Evita duplicar TargetFramework, LangVersion, nullable, etc. en cada .csproj.
+    Los proyectos individuales pueden sobrescribir cualquier propiedad si es
+    necesario.
+    =============================================================================
+  -->
+
+  <PropertyGroup>
+    <!-- .NET Framework 4.8: máxima compatibilidad con interop COM de Solid Edge. -->
+    <TargetFramework>net48</TargetFramework>
+
+    <!-- C# 9 en net48: funciona con .NET SDK 6+; se evitan features que
+         requieran runtime moderno (records, init-only setters). -->
+    <LangVersion>9</LangVersion>
+
+    <!-- Nullable annotations: el compilador valida; el runtime net48 no hace
+         cumplir en tiempo de ejecución. Mantiene el código autodocumentado. -->
+    <Nullable>enable</Nullable>
+    <WarningsAsErrors>Nullable</WarningsAsErrors>
+
+    <!-- Versionado unificado de ensamblados. -->
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <FileVersion>0.1.0.0</FileVersion>
+
+    <!-- Generar XML de documentación para IntelliSense. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Silenciar advertencias de XML-doc en miembros no documentados. -->
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,13 @@
+{
+  "_doc": "Configuración del CAD Linter. Cada clave bajo 'Rules' debe coincidir exactamente con IRule.Id.",
+
+  "CadLinter": {
+    "Rules": {
+      "SE-DEMO-001": {
+        "enabled": true,
+        "severityOverride": null,
+        "successMessage": "La auditoría de demo se ejecutó correctamente."
+      }
+    }
+  }
+}
