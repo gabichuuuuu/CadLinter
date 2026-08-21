@@ -1,7 +1,7 @@
 # =============================================================================
 # install.ps1
 # =============================================================================
-# Instala (registra) el add-in CadLinter en la máquina host.
+# Instala (registra) el add-in SE_CadLinter en la máquina host.
 #
 # Requisitos:
 #   • Ejecutar como administrador.
@@ -30,19 +30,19 @@ $scriptDir   = Split-Path -Parent $MyInvocation.MyCommand.Path
 $solutionDir = Resolve-Path (Join-Path $scriptDir "..")
 
 # Detectar modo distribuido: la DLL está al lado del script (out/Release/)
-$distributedDll = Join-Path $scriptDir "CadLinter.AddIn.dll"
+$distributedDll = Join-Path $scriptDir "SE_CadLinter.AddIn.dll"
 if (Test-Path $distributedDll) {
     $dllPath = $distributedDll
 }
 else {
     # Modo desarrollo: la DLL está en el árbol de solución
-    $binDir  = Join-Path $solutionDir "src\CadLinter.AddIn\bin\$Configuration\net48"
-    $dllPath = Join-Path $binDir "CadLinter.AddIn.dll"
+    $binDir  = Join-Path $solutionDir "src\SE_CadLinter.AddIn\bin\$Configuration\net48"
+    $dllPath = Join-Path $binDir "SE_CadLinter.AddIn.dll"
 }
 
 $clsid       = "{A1B2C3D4-E5F6-7890-ABCD-EF123456789A}"
-$progId      = "CadLinter.AddIn"
-$addInName   = "CadLinter"
+$progId      = "SE_CadLinter.AddIn"
+$addInName   = "SE_CadLinter"
 
 # -----------------------------------------------------------------------------
 # Helpers
@@ -101,7 +101,7 @@ if (-not $Uninstall -and -not (Test-Path $dllPath)) {
 # Desinstalación
 # -----------------------------------------------------------------------------
 if ($Uninstall) {
-    Write-Host "Desinstalando CadLinter.AddIn..." -ForegroundColor Yellow
+    Write-Host "Desinstalando SE_CadLinter.AddIn..." -ForegroundColor Yellow
 
     $regasm = Find-RegAsm
     if (Test-Path $dllPath) {
@@ -126,14 +126,14 @@ if ($Uninstall) {
         Remove-Item -Path $hkcrProgId -Recurse -Force -ErrorAction SilentlyContinue
     }
 
-    Write-Host "CadLinter.AddIn desinstalado correctamente." -ForegroundColor Green
+    Write-Host "SE_CadLinter.AddIn desinstalado correctamente." -ForegroundColor Green
     return
 }
 
 # -----------------------------------------------------------------------------
 # Instalación
 # -----------------------------------------------------------------------------
-Write-Host "Instalando CadLinter.AddIn..." -ForegroundColor Cyan
+Write-Host "Instalando SE_CadLinter.AddIn..." -ForegroundColor Cyan
 Write-Host "Ensamblado: $dllPath" -ForegroundColor Gray
 
 $regasm = Find-RegAsm

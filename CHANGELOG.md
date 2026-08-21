@@ -6,12 +6,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
-- `CadLinter.sln` no compilaba nunca el proyecto `CadLinter.AddIn`: faltaban
+- `SE_CadLinter.sln` no compilaba nunca el proyecto `SE_CadLinter.AddIn`: faltaban
   las líneas `.Build.0` en `ProjectConfigurationPlatforms` para su GUID
-  (Debug y Release). Sin ellas, `dotnet build CadLinter.sln` lo omitía en
+  (Debug y Release). Sin ellas, `dotnet build SE_CadLinter.sln` lo omitía en
   silencio, lo que hacía fallar el empaquetado en CI (`build-release.ps1`
-  no encontraba `src\CadLinter.AddIn\bin\Release\net48`).
-- **`CadLinter.AddIn` nunca había compilado hasta ahora** (la carpeta
+  no encontraba `src\SE_CadLinter.AddIn\bin\Release\net48`).
+- **`SE_CadLinter.AddIn` nunca había compilado hasta ahora** (la carpeta
   `lib/SolidEdge/` estaba vacía), lo que ocultaba que `AddIn.cs` implementaba
   nombres de método/tipo inexistentes en la API real de Solid Edge:
   `OnConnectToSolidEdge` → `OnConnection`, `OnDisconnectFromSolidEdge` →
@@ -36,7 +36,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ### Added
 - Workflow de GitHub Actions (`.github/workflows/release.yml`) que compila y
-  publica `CadLinter-Release.zip` como asset de Release al crear un tag `v*`.
+  publica `SE_CadLinter-Release.zip` como asset de Release al crear un tag `v*`.
 - `LICENSE` (MIT).
 - `nuget.config` fijando `nuget.org` como fuente de paquetes.
 
@@ -46,6 +46,6 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [0.1.0] - Initial
 
-- Motor de auditoría (`CadLinter.Core`), reglas (`CadLinter.Rules`) y add-in
-  COM para Solid Edge (`CadLinter.AddIn`) con regla de demostración
+- Motor de auditoría (`SE_CadLinter.Core`), reglas (`SE_CadLinter.Rules`) y add-in
+  COM para Solid Edge (`SE_CadLinter.AddIn`) con regla de demostración
   `SE-DEMO-001`.

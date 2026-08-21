@@ -1,7 +1,7 @@
 # =============================================================================
 # configure-host.ps1
 # =============================================================================
-# Compila CadLinter en la máquina host.
+# Compila SE_CadLinter en la máquina host.
 #
 # Requisitos:
 #   • Windows con .NET SDK 6+ instalado.
@@ -70,7 +70,7 @@ $solutionDir = Resolve-Path (Join-Path $scriptDir "..")
 
 Write-Host "Compilando solución en modo $Configuration..." -ForegroundColor Cyan
 
-& dotnet build (Join-Path $solutionDir "CadLinter.sln") -c $Configuration
+& dotnet build (Join-Path $solutionDir "SE_CadLinter.sln") -c $Configuration
 if ($LASTEXITCODE -ne 0) {
     throw "La compilación de la solución falló."
 }

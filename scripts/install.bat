@@ -2,7 +2,7 @@
 REM =============================================================================
 REM install.bat
 REM =============================================================================
-REM Instalador de doble-click para CadLinter.AddIn.
+REM Instalador de doble-click para SE_CadLinter.AddIn.
 REM
 REM Requisitos:
 REM   • Ejecutar como administrador (el propio batch solicita elevación).

@@ -1,11 +1,11 @@
-                            CADLINTER — INSTALACION RAPIDA
+                            SE_CadLinter — INSTALACION RAPIDA
                             ============================
                         (proyecto solo para Windows)
 
 (1) DESCARGAR O COMPILAR EL PAQUETE
 
     Opcion A - Descargar el ZIP ya compilado:
-      GitHub -> pestana "Releases" -> CadLinter-Release.zip
+      GitHub -> pestana "Releases" -> SE_CadLinter-Release.zip
 
     Opcion B - Compilarlo tu mismo (requiere .NET SDK, Windows):
       .\scripts\configure-host.ps1
@@ -14,7 +14,7 @@
       No hace falta tener Solid Edge instalado para compilar: el proyecto
       descarga automaticamente via NuGet los tipos necesarios.
 
-    Resultado --> out/CadLinter-Release.zip
+    Resultado --> out/SE_CadLinter-Release.zip
 
 (2) INSTALAR EN CADA PC CON SOLID EDGE
 
@@ -23,7 +23,7 @@
 
 (3) USAR
 
-    Solid Edge --> Abrir documento --> Pestana CadLinter --> Run CadLinter
+    Solid Edge --> Abrir documento --> Pestana SE_CadLinter --> Run SE_CadLinter
 
 (4) DESINSTALAR
 

@@ -1,7 +1,7 @@
 # =============================================================================
 # build-release.ps1
 # =============================================================================
-# Empaqueta CadLinter para distribuir a otro equipo.
+# Empaqueta SE_CadLinter para distribuir a otro equipo.
 #
 # Requisitos:
 #   • Haber ejecutado configure-host.ps1 previamente en la máquina host.
@@ -25,12 +25,12 @@ $ErrorActionPreference = "Stop"
 $scriptDir   = Split-Path -Parent $MyInvocation.MyCommand.Path
 $solutionDir = Resolve-Path (Join-Path $scriptDir "..")
 $outDir      = Join-Path $solutionDir "out\$Configuration"
-$zipPath     = Join-Path $solutionDir "out\CadLinter-Release.zip"
+$zipPath     = Join-Path $solutionDir "out\SE_CadLinter-Release.zip"
 
 function Copy-ReleaseArtifacts {
     New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
-    $sourceBin = Join-Path $solutionDir "src\CadLinter.AddIn\bin\$Configuration\net48"
+    $sourceBin = Join-Path $solutionDir "src\SE_CadLinter.AddIn\bin\$Configuration\net48"
 
     if (-not (Test-Path $sourceBin)) {
         throw "No se encontró la carpeta de salida del add-in: $sourceBin. Ejecuta primero .\scripts\configure-host.ps1"
@@ -49,7 +49,7 @@ function Copy-ReleaseArtifacts {
     Copy-Item -Path (Join-Path $scriptDir "install.ps1") -Destination $outDir -Force
 }
 
-Write-Host "Empaquetando CadLinter en Release..." -ForegroundColor Cyan
+Write-Host "Empaquetando SE_CadLinter en Release..." -ForegroundColor Cyan
 
 Copy-ReleaseArtifacts
 

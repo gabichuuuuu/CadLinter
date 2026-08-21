@@ -3,7 +3,7 @@
     =============================================================================
     Directory.Build.props
     =============================================================================
-    Propiedades comunes para todos los proyectos de la solución CadLinter.
+    Propiedades comunes para todos los proyectos de la solución SE_CadLinter.
     Evita duplicar TargetFramework, LangVersion, nullable, etc. en cada .csproj.
     Los proyectos individuales pueden sobrescribir cualquier propiedad si es
     necesario.

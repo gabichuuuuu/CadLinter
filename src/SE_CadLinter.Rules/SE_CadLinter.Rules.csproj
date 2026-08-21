@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SE_CadLinter.Rules</RootNamespace>
+    <AssemblyName>SE_CadLinter.Rules</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SE_CadLinter.Core\SE_CadLinter.Core.csproj" />
+  </ItemGroup>
+
+</Project>

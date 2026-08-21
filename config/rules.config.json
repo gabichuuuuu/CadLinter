@@ -1,7 +1,7 @@
 {
   "_doc": "Configuración del CAD Linter. Cada clave bajo 'Rules' debe coincidir exactamente con IRule.Id.",
 
-  "CadLinter": {
+  "SE_CadLinter": {
     "Rules": {
       "SE-DEMO-001": {
         "enabled": true,
