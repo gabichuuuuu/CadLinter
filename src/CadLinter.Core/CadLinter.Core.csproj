@@ -13,9 +13,9 @@
       DI y abstracciones:
     -->
     <PackageReference Include="Microsoft.Extensions.DependencyInjection"
-                      Version="8.0.1" />
+                      Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions"
-                      Version="8.0.2" />
+                      Version="11.0.0" />
 
     <!--
       Configuración y binding desde JSON:
